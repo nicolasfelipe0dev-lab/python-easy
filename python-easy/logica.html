@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Indentação & Lógica - Python Easy</title>
+    <style> 
+        body {
+            background-color: #1e293b; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 2%;
+            background-color: #3b71a4d3; 
+            width: 100%;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            height: 60px; 
+            width: auto;
+            padding: 0;
+            display: block;
+        }
+
+        .btns-rodape {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: #FFE873; 
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            color: #4B8BBE;
+        }
+
+        .conteudo-principal {
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            box-sizing: border-box;
+            padding: 0 20px;
+            margin: 50px 0 40px 0;
+        }
+
+        .conteudo-principal h1 {
+            font-size: 2.8rem;
+            color: #FFE873; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        .conteudo-principal p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        .container-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            width: 90%;
+            margin-bottom: 60px;
+        }
+
+        .card-cont {
+            background-color: #2d3748;
+            border: 2px solid #4B8BBE; 
+            border-radius: 15px;
+            padding: 25px 20px;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+        .card-cont:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 212, 59, 0.2);
+            border-color: #FFD43B; 
+        }
+
+        .card-cont h2 {
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #FFE873; 
+        }
+
+        .card-cont p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .rodape {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 1%;
+            }
+
+            .logo {
+                height: 50px;
+            }
+
+            .btns-rodape {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+
+            .conteudo-principal h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="rodape">
+        <a href="index.html"><img alt="logo" class="logo" src="logo.png"/></a>
+        <div class="btns-rodape">
+            <a href="exercicios.html"><button class="btn">Exercícios</button></a>
+            <a href="bibliotecas.html"><button class="btn">Módulos & Libs</button></a>
+            <a href="leitura.html"><button class="btn">Leitura de Código</button></a>
+            <a href="logica.html"><button class="btn">Indentação & Lógica</button></a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1>Lógica e Comandos do Python</h1>
+        <p>Desvende o comportamento das palavras-chave do Python. Entenda as regras de indentação obrigatória, o gerenciamento dinâmico de fluxo e a simplicidade por trás dos blocos lógicos da linguagem.</p>
+    </div>
+
+    <div class="container-cards">
+        
+        <div class="card-cont">
+            <h2>if / elif / else</h2>
+            <p>Gerenciam desvios condicionais. O <code>if</code> testa uma condição inicial; o <code>elif</code> avalia opções intermediárias em sequência; o <code>else</code> captura qualquer caso que restou.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>match / case</h2>
+            <p>Introduzido recentemente para correspondência de padrões estruturais (Structural Pattern Matching). Funciona de forma parecida ao switch de outras linguagens, mas com muito mais poder.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>for / in</h2>
+            <p>Percorre sequências (como listas, strings ou objetos criados com <code>range()</code>) de ponta a ponta, extraindo os elementos iterados um por um de forma automatizada.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>while</h2>
+            <p>Mantém um bloco de código em execução contínua enquanto uma condição lógica específica for avaliada como verdadeira.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>break</h2>
+            <p>Interrompe e encerra imediatamente o loop atual (seja ele <code>for</code> ou <code>while</code>), jogando a execução do script para a linha logo após o laço.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>continue</h2>
+            <p>Pula o restante das instruções da rodada atual do laço e força o interpretador a avançar diretamente para o teste da próxima iteração.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>pass</h2>
+            <p>Atua como um marcador nulo para estruturas vazias. Indica ao interpretador que nenhuma ação deve ser tomada ali, evitando erros de sintaxe por falta de código.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>def</h2>
+            <p>Inicia a declaração e o isolamento de funções personalizadas ou métodos, promovendo o reaproveitamento de rotinas lógicas no sistema.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>return</h2>
+            <p>Finaliza o processamento interno de uma função e devolve o valor ou resultado computado de volta para quem realizou a chamada.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>lambda</h2>
+            <p>Permite criar funções anônimas descartáveis de apenas uma linha. Altamente útil para operações lógicas rápidas ou filtragens.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>global / nonlocal</h2>
+            <p>Alteram o escopo de variáveis dentro de funções. O <code>global</code> permite modificar dados criados no topo do script; o <code>nonlocal</code> altera dados de funções pai externas.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>try / except</h2>
+            <p>O <code>try</code> isola blocos de códigos arriscados que podem falhar; se uma exceção ocorrer, o <code>except</code> captura o erro impedindo o encerramento violento do programa.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>else (no try)</h2>
+            <p>Um bloco opcional executado exclusivamente se o código monitorado dentro do escopo do <code>try</code> rodar perfeitamente, sem disparar nenhum erro.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>finally</h2>
+            <p>Garante que um conjunto de instruções (como fechamento de conexões ou arquivos abertos) seja executado obrigatoriamente, com erro ou não.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>raise</h2>
+            <p>Força e lança intencionalmente uma exceção configurada no meio do fluxo lógico, sinalizando inconsistências ou regras de negócio violadas.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>assert</h2>
+            <p>Usado para depurações e testes rápidos. Avalia um teste lógico; se a premissa falhar, interrompe o script exibindo opcionalmente uma mensagem explicativa.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>class</h2>
+            <p>Define uma estrutura de classe que serve de molde arquitetônico para gerar instâncias de objetos personalizados encapsulando atributos e métodos.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>self</h2>
+            <p>Representa de forma explícita a instância exata do objeto que está chamando o método atual, dando acesso a seus próprios atributos e variáveis internas.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>with</h2>
+            <p>Gerencia o ciclo de vida de recursos voláteis (Context Managers). Garante abertura e fechamento automático e seguro de arquivos ou conexões.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>import / from / as</h2>
+            <p>Carrega códigos, classes ou rotinas externas para dentro do seu script. O <code>from</code> seleciona pedaços específicos e o <code>as</code> define pseudônimos curtos.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>del</h2>
+            <p>Remove explicitamente referências e objetos da memória do sistema ou deleta itens específicos de dentro de dicionários e listas organizadas.</p>
+        </div>
+
+        <div class="card-cont">
+            <h2>None</h2>
+            <p>Representa um tipo de dado especial no Python usado para indicar ausência intencional de valor, variáveis vazias ou retorno padrão de funções sem return.</p>
+        </div>
+
+    </div>
+</body>
+</html>

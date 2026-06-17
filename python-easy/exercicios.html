@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Exercícios - Python Easy</title>
+    <style> 
+        body {
+            background-color: #1e293b; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 2%;
+            background-color: #3b71a4d3; 
+            width: 100%;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            height: 60px; 
+            width: auto;
+            padding: 0;
+            display: block;
+        }
+
+        .btns-rodape {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: #FFE873; 
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            color: #4B8BBE;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 2.8rem;
+            color: #FFE873; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #e2e8f0;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .container-niveis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            width: 85%;
+            max-width: 1100px;
+            margin-bottom: 50px;
+        }
+
+        .link-card {
+            text-decoration: none;
+        }
+
+        .card-nivel {
+            background-color: #2d3748;
+            border: 2px solid #4B8BBE; 
+            border-radius: 18px;
+            padding: 30px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            height: 100%;
+        }
+
+        .tag-nivel {
+            background-color: #306998;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 6px;
+            width: fit-content;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border: 1px solid #4B8BBE;
+        }
+
+        .card-nivel h2 {
+            margin: 0 0 12px 0;
+            color: #FFE873;
+            font-size: 1.6rem;
+        }
+
+        .card-nivel p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-nivel:hover {
+            transform: translateY(-5px);
+            border-color: #FFD43B; 
+            box-shadow: 0px 8px 20px rgba(255, 212, 59, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .rodape {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 1%;
+            }
+
+            .logo {
+                height: 50px;
+            }
+
+            .btns-rodape {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+
+            .titulo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="rodape">
+        <a href="index.html">
+            <img alt="logo" class="logo" src="logo.png"/>
+        </a>
+        <div class="btns-rodape">
+            <a class="btn" href="exercicios.html">Exercícios</a>
+            <a class="btn" href="bibliotecas.html">Módulos & Libs</a>
+            <a class="btn" href="leitura.html">Leitura de Código</a>
+            <a class="btn" href="logica.html">Indentação & Lógica</a>
+        </div>
+    </section>
+
+    <h1 class="titulo">Desafios de Código em Python</h1>
+    <p class="subtitulo">Selecione o nível de complexidade desejado para praticar</p>
+
+    <div class="container-niveis">
+        
+        <a class="link-card" href="ex-1.html">
+            <div class="card-nivel">
+                <span class="tag-nivel">Nível 01</span>
+                <h2>Iniciante</h2>
+                <p>Variáveis de tipagem dinâmica, manipulação de operadores aritméticos e captura de dados interativa via console com a função <code>input()</code>.</p>
+            </div>
+        </a>
+
+        <a class="link-card" href="ex-2.html">
+            <div class="card-nivel">
+                <span class="tag-nivel">Nível 02</span>
+                <h2>Intermediário</h2>
+                <p>Estruturas de controle de fluxo condicionais (<code>if, elif, else</code>) e blocos de repetição otimizados (<code>for, while</code>) com checagem de indentação.</p>
+            </div>
+        </a>
+
+        <a class="link-card" href="ex-3.html">
+            <div class="card-nivel">
+                <span class="tag-nivel">Nível 03</span>
+                <h2>Avançado</h2>
+                <p>Trabalhe com funções (<code>def</code>), escopo de parâmetros e manipulação nativa de coleções dinâmicas como listas, tuplas e dicionários.</p>
+            </div>
+        </a>
+
+        <a class="link-card" href="ex-biblioteca.html">
+            <div class="card-nivel">
+                <span class="tag-nivel">Módulos</span>
+                <h2>Módulos Nativos</h2>
+                <p>Aplique recursos integrados do ecossistema do Python importando módulos padrão como <code>math</code>, <code>random</code> e <code>datetime</code>.</p>
+            </div>
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Exercícios Iniciante - Python Easy</title>
+    <style> 
+        body { background-color: #1e293b; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        .rodape { display: flex; justify-content: space-between; align-items: center; padding: 10px 2%; background-color: #3b71a4d3; width: 100%; box-sizing: border-box; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .logo { height: 60px; width: auto; display: block; }
+        .btns-rodape { display: flex; gap: 12px; }
+        .btn { background: transparent; border: 2px solid transparent; padding: 8px 16px; cursor: pointer; color: #FFE873; font-weight: 600; border-radius: 6px; transition: all 0.3s ease; }
+        .btn:hover { color: #4B8BBE; }
+        .conteudo-principal { max-width: 800px; width: 90%; margin: 40px 0; }
+        .titulo-nivel { color: #FFE873; font-size: 2.2rem; margin-bottom: 5px; }
+        .sub { color: #cbd5e1; margin-bottom: 30px; }
+        .card-exercicio { background-color: #2d3748; border: 2px solid #4B8BBE; border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left; }
+        .card-exercicio h3 { margin-top: 0; color: #FFE873; }
+        .btn-resposta { background-color: #306998; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+        .btn-resposta:hover { background-color: #4B8BBE; }
+        .resposta { display: none; background-color: #1e293b; padding: 12px; border-radius: 6px; margin-top: 15px; font-family: 'Courier New', Courier, monospace; color: #ffe680; border: 1px solid #334155; white-space: pre-wrap; }
+        .btn-voltar {display: inline-block;padding: 10px 20px;background-color: #334155;color: #f8fafc;text-decoration: none;border-radius: 6px;font-weight: 600;margin-bottom: 20px;border: 1px solid #4B8BBE;transition: all 0.3s ease;}
+        .btn-voltar:hover {background-color: #4B8BBE;color: #ffffff;cursor: pointer;}
+    </style>
+</head>
+<body>
+    <section class="rodape">
+        <a href="index.html"><img alt="logo" class="logo" src="logo.png"/></a>
+        <div class="btns-rodape">
+            <a class="btn" href="exercicios.html">Exercícios</a>
+            <a class="btn" href="bibliotecas.html">Módulos & Libs</a>
+            <a class="btn" href="leitura.html">Leitura de Código</a>
+            <a class="btn" href="logica.html">Indentação & Lógica</a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1 class="titulo-nivel">Nível 01 - Iniciante (20 Exercícios)</h1>
+        <p class="sub">Fundamentos essenciais da linguagem Python.</p>
+        <a href="exercicios.html" class="btn-voltar">← Voltar para o Menu de Exercícios</a>
+
+        <script>
+            function toggleResposta(id) {
+                const resp = document.getElementById(id);
+                resp.style.display = resp.style.display === 'block' ? 'none' : 'block';
+            }
+        </script>
+
+        <div class="card-exercicio">
+            <h3>Ex 1: Mensagem de Boas-Vindas</h3>
+            <p>Leia o nome de uma pessoa e exiba uma mensagem de boas-vindas personalizada.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r1')">Ver Solução</button>
+            <div class="resposta" id="r1">nome = input("Digite seu nome: ")
+print(f"Olá {nome}, seja bem-vindo ao Python Easy!")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 2: Soma de Dois Números</h3>
+            <p>Peça dois números inteiros ao usuário e exiba a soma entre eles.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r2')">Ver Solução</button>
+            <div class="resposta" id="r2">n1 = int(input("Digite um número: "))
+n2 = int(input("Digite outro número: "))
+soma = n1 + n2
+print(f"A soma entre {n1} e {n2} é igual a {soma}.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 3: Média Aritmética</h3>
+            <p>Receba duas notas flutuantes e calcule a média simples.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r3')">Ver Solução</button>
+            <div class="resposta" id="r3">nota1 = float(input("Nota 1: "))
+nota2 = float(input("Nota 2: "))
+media = (nota1 + nota2) / 2
+print(f"A média é: {media:.1f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 4: Antecessor e Sucessor</h3>
+            <p>Leia um número inteiro e exiba seu antecessor e seu sucessor na tela.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r4')">Ver Solução</button>
+            <div class="resposta" id="r4">num = int(input("Digite um número: "))
+print(f"Antecessor: {num - 1} | Sucessor: {num + 1}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 5: Dobro, Triplo e Raiz Quadrada</h3>
+            <p>Leia um número e mostre o seu dobro, triplo e a sua raiz quadrada ($num^{0.5}$).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r5')">Ver Solução</button>
+            <div class="resposta" id="r5">num = float(input("Digite um valor: "))
+print(f"Dobro: {num*2} | Triplo: {num*3} | Raiz Quadrada: {num**0.5:.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 6: Conversor de Metros</h3>
+            <p>Converta uma medida em metros para centímetros e milímetros.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r6')">Ver Solução</button>
+            <div class="resposta" id="r6">m = float(input("Distância em metros: "))
+print(f"{m}m equivalem a {m*100:.0f}cm e {m*1000:.0f}mm.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 7: Tabuada Simples</h3>
+            <p>Receba um número inteiro e exiba sua tabuada multiplicada de 1 a 5 de forma manual.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r7')">Ver Solução</button>
+            <div class="resposta" id="r7">n = int(input("Digite um número para a tabuada: "))
+print(f"{n} x 1 = {n*1}\n{n} x 2 = {n*2}\n{n} x 3 = {n*3}\n{n} x 4 = {n*4}\n{n} x 5 = {n*5}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 8: Conversor de Moedas</h3>
+            <p>Leia quanto dinheiro alguém tem em R$ e converta para Dólares (Considere US$ 1.00 = R$ 5.00).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r8')">Ver Solução</button>
+            <div class="resposta" id="r8">reais = float(input("Quantos reais você tem? R$ "))
+print(f"Você pode comprar US$ {reais / 5.00:.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 9: Pintando Parede</h3>
+            <p>Calcule a área de uma parede (largura x altura) e a quantidade de tinta necessária para pintá-la, sabendo que cada litro de tinta pinta uma área de $2m^2$.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r9')">Ver Solução</button>
+            <div class="resposta" id="r9">larg = float(input("Largura: "))
+alt = float(input("Altura: "))
+area = larg * alt
+tinta = area / 2
+print(f"Área: {area}m². Você precisará de {tinta:.2f}L de tinta.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 10: Desconto de 5%</h3>
+            <p>Leia o preço de um produto e aplique um desconto de 5%.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r10')">Ver Solução</button>
+            <div class="resposta" id="r10">preco = float(input("Preço original: R$ "))
+novo = preco - (preco * 5 / 100)
+print(f"Com 5% de desconto, o produto sai por R$ {novo:.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 11: Reajuste Salarial</h3>
+            <p>Leia o salário de um funcionário e exiba o novo valor com 15% de aumento.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r11')">Ver Solução</button>
+            <div class="resposta" id="r11">salario = float(input("Salário atual: R$ "))
+novo = salario + (salario * 15 / 100)
+print(f"Com aumento de 15%, o novo salário é R$ {novo:.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 12: Conversor de Temperaturas</h3>
+            <p>Escreva um programa que converta uma temperatura digitada em °C para °F (Fórmula: $F = C \times 1.8 + 32$).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r12')">Ver Solução</button>
+            <div class="resposta" id="r12">c = float(input("Temperatura em °C: "))
+f = c * 1.8 + 32
+print(f"{c}°C corresponde a {f}°F.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 13: Aluguel de Carros</h3>
+            <p>Calcule o preço a pagar por um carro alugado. R$ 60 por dia e R$ 0.15 por km rodado.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r13')">Ver Solução</button>
+            <div class="resposta" id="r13">dias = int(input("Dias alugados: "))
+km = float(input("Km rodados: "))
+total = (dias * 60) + (km * 0.15)
+print(f"O total a pagar é de R$ {total:.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 14: Parte Inteira</h3>
+            <p>Receba um número do tipo float e converta-o para o tipo int para exibir apenas a parte inteira.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r14')">Ver Solução</button>
+            <div class="resposta" id="r14">num = float(input("Digite um valor flutuante: "))
+print(f"A parte inteira de {num} é {int(num)}.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 15: Operadores Básicos</h3>
+            <p>Peça dois números e mostre o resultado da divisão inteira (//) e do resto da divisão (%).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r15')">Ver Solução</button>
+            <div class="resposta" id="r15">a = int(input("Número A: "))
+b = int(input("Número B: "))
+print(f"Divisão inteira: {a // b} | Resto: {a % b}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 16: Manipulação de Texto</h3>
+            <p>Leia o nome completo de alguém e mostre o nome apenas com letras maiúsculas e o comprimento total sem espaços.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r16')">Ver Solução</button>
+            <div class="resposta" id="r16">nome = input("Nome completo: ")
+print(f"Maiúsculo: {nome.upper()}")
+print(f"Letras totais: {len(nome) - nome.count(' ')}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 17: Primeiras Letras</h3>
+            <p>Crie um programa que leia o nome de uma cidade e diga se ela começa ou não com o nome "Santo".</p>
+            <button class="btn-resposta" onclick="toggleResposta('r17')">Ver Solução</button>
+            <div class="resposta" id="r17">cidade = input("Nome da cidade: ").strip()
+print(cidade[:5].lower() == 'santo')</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 18: Procurando uma string</h3>
+            <p>Leia o nome de uma pessoa e responda se ela tem "Silva" no nome (Retorne True ou False).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r18')">Ver Solução</button>
+            <div class="resposta" id="r18">nome = input("Seu nome completo: ")
+print("silva" in nome.lower())</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 19: Primeiro e Último Nome</h3>
+            <p>Leia o nome completo de uma pessoa e mostre o primeiro e o último nome separadamente.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r19')">Ver Solução</button>
+            <div class="resposta" id="r19">nome = input("Digite seu nome completo: ").strip()
+partes = nome.split()
+print(f"Primeiro: {partes[0]} | Último: {partes[-1]}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 20: Repetidor de Strings</h3>
+            <p>Leia uma string e um número inteiro. Imprima essa string repetida a quantidade de vezes baseada no número inteiro.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r20')">Ver Solução</button>
+            <div class="resposta" id="r20">texto = input("Texto: ")
+vezes = int(input("Repetições: "))
+print(texto * vezes)</div>
+        </div>
+
+    </div>
+</body>
+</html>

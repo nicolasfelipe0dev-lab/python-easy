@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Exercícios Avançado - Python Easy</title>
+    <style> 
+        body { background-color: #1e293b; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        .rodape { display: flex; justify-content: space-between; align-items: center; padding: 10px 2%; background-color: #3b71a4d3; width: 100%; box-sizing: border-box; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .logo { height: 60px; width: auto; display: block; }
+        .btns-rodape { display: flex; gap: 12px; }
+        .btn { background: transparent; border: 2px solid transparent; padding: 8px 16px; cursor: pointer; color: #FFE873; font-weight: 600; border-radius: 6px; transition: all 0.3s ease; }
+        .btn:hover { color: #4B8BBE; }
+        .conteudo-principal { max-width: 800px; width: 90%; margin: 40px 0; }
+        .titulo-nivel { color: #FFE873; font-size: 2.2rem; margin-bottom: 5px; }
+        .sub { color: #cbd5e1; margin-bottom: 30px; }
+        .card-exercicio { background-color: #2d3748; border: 2px solid #4B8BBE; border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left; }
+        .card-exercicio h3 { margin-top: 0; color: #FFE873; }
+        .btn-resposta { background-color: #306998; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+        .btn-resposta:hover { background-color: #4B8BBE; }
+        .resposta { display: none; background-color: #1e293b; padding: 12px; border-radius: 6px; margin-top: 15px; font-family: 'Courier New', Courier, monospace; color: #ffe680; border: 1px solid #334155; white-space: pre-wrap; }
+        .btn-voltar {display: inline-block;padding: 10px 20px;background-color: #334155;color: #f8fafc;text-decoration: none;border-radius: 6px;font-weight: 600;margin-bottom: 20px;border: 1px solid #4B8BBE;transition: all 0.3s ease;}
+        .btn-voltar:hover {background-color: #4B8BBE;color: #ffffff;cursor: pointer;}
+    </style>
+</head>
+<body>
+    <section class="rodape">
+        <a href="index.html"><img alt="logo" class="logo" src="logo.png"/></a>
+        <div class="btns-rodape">
+            <a class="btn" href="exercicios.html">Exercícios</a>
+            <a class="btn" href="bibliotecas.html">Módulos & Libs</a>
+            <a class="btn" href="leitura.html">Leitura de Código</a>
+            <a class="btn" href="logica.html">Indentação & Lógica</a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1 class="titulo-nivel">Nível 03 - Avançado (20 Exercícios)</h1>
+        <p class="sub">Estruturas de coleções, escopo de dados e funções complexas.</p>
+        <a href="exercicios.html" class="btn-voltar">← Voltar para o Menu de Exercícios</a>
+
+        <script>
+            function toggleResposta(id) {
+                const resp = document.getElementById(id);
+                resp.style.display = resp.style.display === 'block' ? 'none' : 'block';
+            }
+        </script>
+
+        <div class="card-exercicio">
+            <h3>Ex 1: Lista Ordenada e Elementos Únicos</h3>
+            <p>Crie um script que receba uma lista com números repetidos, remova todas as duplicatas e a retorne em ordem crescente.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r1')">Ver Solução</button>
+            <div class="resposta" id="r1">numeros = [4, 2, 9, 2, 4, 1, 7, 9]
+elementos_unicos = sorted(list(set(numeros)))
+print(f"Lista limpa e ordenada: {elementos_unicos}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 2: Filtrando Valores com Funções</h3>
+            <p>Escreva uma função chamada <code>filtrar_pares(lista)</code> que retorne apenas os números pares de uma lista passada por parâmetro.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r2')">Ver Solução</button>
+            <div class="resposta" id="r2">def filtrar_pares(lista):
+    return [x for x in lista if x % 2 == 0]
+
+print(filtrar_pares([1, 2, 3, 4, 5, 6]))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 3: Mapeamento de Dicionário</h3>
+            <p>Guarde o nome e a nota de um aluno em um dicionário e depois exiba sua situação baseada na nota (Aprovado se nota >= 7).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r3')">Ver Solução</button>
+            <div class="resposta" id="r3">aluno = {}
+aluno['nome'] = input("Nome: ")
+aluno['nota'] = float(input("Nota: "))
+aluno['situacao'] = "Aprovado" if aluno['nota'] >= 7 else "Reprovado"
+
+for k, v in aluno.items():
+    print(f"- {k}: {v}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 4: Maior elemento com *args</h3>
+            <p>Crie uma função que receba múltiplos parâmetros numéricos via empacotamento (*args) e retorne qual deles é o maior valor.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r4')">Ver Solução</button>
+            <div class="resposta" id="r4">def encontrar_maior(*args):
+    return max(args) if args else None
+
+print(encontrar_maior(12, 45, 7, 99, 23))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 5: Validador de dados numéricos (Try/Except)</h3>
+            <p>Crie uma função que exija a entrada de um número inteiro via teclado e trate possíveis erros de digitação de strings de forma contínua.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r5')">Ver Solução</button>
+            <div class="resposta" id="r5">def leia_int(msg):
+    while True:
+        try:
+            return int(input(msg))
+        except ValueError:
+            print("Erro: Digite um número inteiro válido.")
+
+n = leia_int("Digite um número: ")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 6: Tupla Extensa</h3>
+            <p>Crie uma tupla preenchida com os números por extenso de zero até cinco. Seu programa deverá ler um número pelo teclado (entre 0 e 5) e mostrá-lo por extenso.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r6')">Ver Solução</button>
+            <div class="resposta" id="r6">extenso = ('zero', 'um', 'dois', 'três', 'quatro', 'cinco')
+num = int(input("Digite um número entre 0 e 5: "))
+if 0 <= num <= 5:
+    print(f"Você digitou o número {extenso[num]}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 7: Análise de Dados em Tupla</h3>
+            <p>Desenvolva um programa que leia quatro valores inteiros e guarde-os em uma tupla. Ao final, mostre quantas vezes apareceu o valor 9 e em qual posição está o primeiro valor 3.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r7')">Ver Solução</button>
+            <div class="resposta" id="r7">num = (int(input("Digite um número: ")), int(input("Outro: ")), int(input("Outro: ")), int(input("Último: ")))
+print(f"O valor 9 apareceu {num.count(9)} vezes.")
+if 3 in num:
+    print(f"O valor 3 está na {num.index(3)+1}ª posição.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 8: Maior e Menor em Lista</h3>
+            <p>Faça um programa que leia 5 valores numéricos, guarde-os em uma lista e exiba o maior e o menor valor digitado.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r8')">Ver Solução</button>
+            <div class="resposta" id="r8">valores = [int(input(f"Posição {i}: ")) for i in range(5)]
+print(f"Maior: {max(valores)} | Menor: {min(valores)}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 9: Listas com Pares e Ímpares</h3>
+            <p>Crie um programa onde o usuário possa digitar sete valores numéricos e cadastre-os em uma única lista que mantenha separados os valores pares e ímpares.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r9')">Ver Solução</button>
+            <div class="resposta" id="r9">num = [[], []]
+for i in range(7):
+    v = int(input("Valor: "))
+    num[0].append(v) if v % 2 == 0 else num[1].append(v)
+print(f"Pares: {sorted(num[0])} | Ímpares: {sorted(num[1])}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 10: Matriz em Python</h3>
+            <p>Crie uma matriz de dimensão 3x3 com dados vindos do teclado e exiba a estrutura formatada em blocos quadrados na tela.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r10')">Ver Solução</button>
+            <div class="resposta" id="r10">matriz = [[0,0,0], [0,0,0], [0,0,0]]
+for l in range(3):
+    for c in range(3):
+        matriz[l][c] = int(input(f"Valor para [{l}, {c}]: "))
+for l in range(3):
+    for c in range(3):
+        print(f"[{matriz[l][c]:^5}]", end="")
+    print()</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 11: Dicionário de Jogadores</h3>
+            <p>Crie um programa que gerencie o aproveitamento de um jogador de futebol, lendo o nome e quantos gols ele fez em cada partida de uma lista.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r11')">Ver Solução</button>
+            <div class="resposta" id="r11">jogador = {}
+partidas = []
+jogador['nome'] = input("Nome do jogador: ")
+tot = int(input(f"Quantas partidas {jogador['nome']} jogou? "))
+for c in range(tot):
+    partidas.append(int(input(f"   Quantos gols na partida {c+1}? ")))
+jogador['gols'] = partidas[:]
+jogador['total'] = sum(partidas)
+print(jogador)</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 12: Função de Área</h3>
+            <p>Faça um programa que tenha uma função chamada <code>area()</code>, que receba as dimensões de um terreno retangular (largura e comprimento) e mostre a área do terreno.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r12')">Ver Solução</button>
+            <div class="resposta" id="r12">def area(larg, comp):
+    a = larg * comp
+    print(f"A área de um terreno {larg}x{comp} é de {a}m².")
+
+l = float(input("LARGURA (m): "))
+c = float(input("COMPRIMENTO (m): "))
+area(l, c)</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 13: Print Especial</h3>
+            <p>Crie uma função chamada <code>escreva()</code> que receba um texto qualquer como parâmetro e mostre uma mensagem com linhas adaptadas ao tamanho do texto.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r13')">Ver Solução</button>
+            <div class="resposta" id="r13">def escreva(msg):
+    tam = len(msg) + 4
+    print('~' * tam)
+    print(f'  {msg}')
+    print('~' * tam)
+
+escreva("Curso de Python Easy")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 14: Função de Contador</h3>
+            <p>Crie uma função chamada <code>contador()</code> que receba três parâmetros: início, fim e passo e realize uma contagem na tela.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r14')">Ver Solução</button>
+            <div class="resposta" id="r14">def contador(inicio, fim, passo):
+    print(f"Contagem de {inicio} até {fim} de {passo} em {passo}:")
+    for c in range(inicio, fim + 1, passo):
+        print(c, end=" ")
+    print("FIM!")
+
+contador(1, 10, 2)</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 15: Função Fatorial</h3>
+            <p>Crie uma função chamada <code>fatorial(n)</code> que retorne o valor do fatorial de um número inteiro.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r15')">Ver Solução</button>
+            <div class="resposta" id="r15">def fatorial(n):
+    f = 1
+    for c in range(n, 1, -1):
+        f *= c
+    return f
+
+print(fatorial(5))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 16: Função para Voto</h3>
+            <p>Crie uma função chamada <code>voto(ano_nascimento)</code> que indique se uma pessoa tem voto NEGADO, OPCIONAL ou OBRIGATÓRIO.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r16')">Ver Solução</button>
+            <div class="resposta" id="r16">def voto(ano):
+    from datetime import date
+    idade = date.today().year - ano
+    if idade < 16: return f"Com {idade} anos: VOTO NEGADO."
+    elif 16 <= idade < 18 or idade > 65: return f"Com {idade} anos: VOTO OPCIONAL."
+    else: return f"Com {idade} anos: VOTO OBRIGATÓRIO."
+
+print(voto(2009))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 17: Ficha de Jogador (Parâmetro Opcional)</h3>
+            <p>Crie uma função chamada <code>ficha()</code>, que receba dois parâmetros opcionais: o nome de um jogador e quantos gols ele marcou. Se faltar dados, preencha por padrão.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r17')">Ver Solução</button>
+            <div class="resposta" id="r17">def ficha(jog="<desconhecido>", gol=0):
+    print(f"O jogador {jog} fez {gol} gol(s) no campeonato.")
+
+ficha("Neymar", 3)
+ficha()</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 18: Dicionários Empacotados (**kwargs)</h3>
+            <p>Crie uma função que aceite argumentos nomeados flexíveis (**kwargs) e monte um relatório descritivo simples.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r18')">Ver Solução</button>
+            <div class="resposta" id="r18">def criar_perfil(**kwargs):
+    for chave, valor in kwargs.items():
+        print(f"{chave.capitalize()}: {valor}")
+
+criar_perfil(nome="Carlos", cargo="Developer", nivel="Pleno")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 19: List Comprehension Avançada</h3>
+            <p>Dada uma lista de strings contendo preços estruturados como R$ ("10.50", "25.00"), converta tudo para float usando uma única linha de List Comprehension.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r19')">Ver Solução</button>
+            <div class="resposta" id="r19">precos_str = ["10.50", "20.00", "5.30"]
+precos_float = [float(p) for p in precos_str]
+print(precos_float)</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 20: Tratamento ZeroDivisionError</h3>
+            <p>Crie um programa de divisão simples que trate especificamente o erro de divisão por zero (`ZeroDivisionError`) informando o usuário educadamente.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r20')">Ver Solução</button>
+            <div class="resposta" id="r20">try:
+    a = int(input("Numerador: "))
+    b = int(input("Denominador: "))
+    print(f"Resultado: {a / b}")
+except ZeroDivisionError:
+    print("Erro: Não é possível dividir um número por zero!")</div>
+        </div>
+
+    </div>
+</body>
+</html>

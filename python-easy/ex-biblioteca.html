@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Exercícios Módulos Nativos - Python Easy</title>
+    <style> 
+        body { background-color: #1e293b; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        .rodape { display: flex; justify-content: space-between; align-items: center; padding: 10px 2%; background-color: #3b71a4d3; width: 100%; box-sizing: border-box; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .logo { height: 60px; width: auto; display: block; }
+        .btns-rodape { display: flex; gap: 12px; }
+        .btn { background: transparent; border: 2px solid transparent; padding: 8px 16px; cursor: pointer; color: #FFE873; font-weight: 600; border-radius: 6px; transition: all 0.3s ease; }
+        .btn:hover { color: #4B8BBE; }
+        .conteudo-principal { max-width: 800px; width: 90%; margin: 40px 0; }
+        .titulo-nivel { color: #FFE873; font-size: 2.2rem; margin-bottom: 5px; }
+        .sub { color: #cbd5e1; margin-bottom: 30px; }
+        .card-exercicio { background-color: #2d3748; border: 2px solid #4B8BBE; border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left; }
+        .card-exercicio h3 { margin-top: 0; color: #FFE873; }
+        .btn-resposta { background-color: #306998; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+        .btn-resposta:hover { background-color: #4B8BBE; }
+        .resposta { display: none; background-color: #1e293b; padding: 12px; border-radius: 6px; margin-top: 15px; font-family: 'Courier New', Courier, monospace; color: #ffe680; border: 1px solid #334155; white-space: pre-wrap; }
+        .btn-voltar {display: inline-block;padding: 10px 20px;background-color: #334155;color: #f8fafc;text-decoration: none;border-radius: 6px;font-weight: 600;margin-bottom: 20px;border: 1px solid #4B8BBE;transition: all 0.3s ease;}
+        .btn-voltar:hover {background-color: #4B8BBE;color: #ffffff;cursor: pointer;}
+    </style>
+</head>
+<body>
+    <section class="rodape">
+        <a href="index.html"><img alt="logo" class="logo" src="logo.png"/></a>
+        <div class="btns-rodape">
+            <a class="btn" href="exercicios.html">Exercícios</a>
+            <a class="btn" href="bibliotecas.html">Módulos & Libs</a>
+            <a class="btn" href="leitura.html">Leitura de Código</a>
+            <a class="btn" href="logica.html">Indentação & Lógica</a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1 class="titulo-nivel">Módulos e Bibliotecas (20 Exercícios)</h1>
+        <p class="sub">Importações padrão (Built-in Standard Libraries) do ecossistema Python.</p>
+        <a href="exercicios.html" class="btn-voltar">← Voltar para o Menu de Exercícios</a>
+        <script>
+            function toggleResposta(id) {
+                const resp = document.getElementById(id);
+                resp.style.display = resp.style.display === 'block' ? 'none' : 'block';
+            }
+        </script>
+
+        <div class="card-exercicio">
+            <h3>Ex 1: Sorteio Aleatório</h3>
+            <p>Utilize o módulo nativo <code>random</code> para fazer o computador sortear um número inteiro secreto entre 1 e 5.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r1')">Ver Solução</button>
+            <div class="resposta" id="r1">import random
+secreto = random.randint(1, 5)
+print(f"O número sorteado foi: {secreto}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 2: Raiz Quadrada Redonda</h3>
+            <p>Importe o módulo <code>math</code> e calcule a raiz quadrada exata arredondada para cima usando <code>math.ceil()</code>.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r2')">Ver Solução</button>
+            <div class="resposta" id="r2">import math
+num = float(input("Número: "))
+print(f"Raiz arredondada para cima: {math.ceil(math.sqrt(num))}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 3: Escolhendo um Item de Lista</h3>
+            <p>Dado um array de nomes, utilize o método <code>random.choice()</code> para exibir um aluno escolhido na tela.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r3')">Ver Solução</button>
+            <div class="resposta" id="r3">import random
+alunos = ["Ana", "Pedro", "Maria", "Lucas"]
+print(f"Escolhido para o quadro: {random.choice(alunos)}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 4: Puxando Data Formatada</h3>
+            <p>Utilize a biblioteca nativa <code>datetime</code> para exibir a data atual no padrão brasileiro (DD/MM/AAAA).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r4')">Ver Solução</button>
+            <div class="resposta" id="r4">from datetime import datetime
+print(datetime.now().strftime("%d/%m/%Y"))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 5: Seno, Cosseno e Tangente</h3>
+            <p>Leia um ângulo qualquer e mostre o valor do seu Seno, Cosseno e Tangente usando funções matemáticas convertendo para radianos.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r5')">Ver Solução</button>
+            <div class="resposta" id="r5">import math
+angulo = float(input("Ângulo: "))
+rad = math.radians(angulo)
+print(f"Seno: {math.sin(rad):.2f} | Cosseno: {math.cos(rad):.2f} | Tangente: {math.tan(rad):.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 6: Hipotenusa Simples</h3>
+            <p>Leia o comprimento do cateto oposto e do cateto adjacente de um triângulo retângulo, calcule e mostre o comprimento da hipotenusa usando <code>math.hypot()</code>.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r6')">Ver Solução</button>
+            <div class="resposta" id="r6">import math
+co = float(input("Cateto Oposto: "))
+ca = float(input("Cateto Adjacente: "))
+print(f"A hipotenusa vai medir {math.hypot(co, ca):.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 7: Embaralhando uma Lista</h3>
+            <p>O mesmo professor quer sortear a ordem de apresentação de trabalhos dos alunos. Faça um programa que leia o nome dos quatro alunos e mostre a ordem sorteada usando <code>random.shuffle()</code>.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r7')">Ver Solução</button>
+            <div class="resposta" id="r7">import random
+lista = ["Ana", "Carlos", "Gustavo", "Julia"]
+random.shuffle(lista)
+print(f"A ordem de apresentação será: {lista}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 8: Cronômetro com Pausas</h3>
+            <p>Use o módulo <code>time</code> para fazer o Python realizar uma contagem regressiva imprimindo na tela segundo a segundo.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r8')">Ver Solução</button>
+            <div class="resposta" id="r8">import time
+for i in range(3, 0, -1):
+    print(i)
+    time.sleep(1)
+print("Fogo!")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 9: Identificando Sistema Operacional</h3>
+            <p>Use o módulo interno <code>platform</code> ou <code>sys</code> para exibir o nome do sistema operacional em que o interpretador Python está rodando no momento.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r9')">Ver Solução</button>
+            <div class="resposta" id="r9">import platform
+print(f"O seu sistema operacional é: {platform.system()}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 10: Calculando Dias de Vida</h3>
+            <p>Utilizando o módulo <code>datetime</code>, receba a data do seu nascimento e descubra quantos dias já se passaram até o dia de hoje.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r10')">Ver Solução</button>
+            <div class="resposta" id="r10">from datetime import datetime, date
+nasc = date(1995, 12, 25)
+hoje = date.today()
+dias = hoje - nasc
+print(f"Você tem {dias.days} dias de vida!")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 11: Contador de Caracteres Específicos</h3>
+            <p>Use o módulo <code>collections</code> (especificamente <code>Counter</code>) para mapear a frequência de ocorrência de letras de uma frase digitada.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r11')">Ver Solução</button>
+            <div class="resposta" id="r11">from collections import Counter
+frase = "python easy"
+frequencia = Counter(frase)
+print(dict(frequencia))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 12: Listando Arquivos do Diretório</h3>
+            <p>Utilize o módulo nativo <code>os</code> para listar todos os arquivos presentes no diretório atual da execução do seu script.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r12')">Ver Solução</button>
+            <div class="resposta" id="r12">import os
+print("Arquivos no diretório:", os.listdir('.'))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 13: Gerador de UUID (Identificadores Únicos)</h3>
+            <p>Importe a biblioteca built-in <code>uuid</code> e gere uma hash de ID única aleatória padrão v4 na tela.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r13')">Ver Solução</button>
+            <div class="resposta" id="r13">import uuid
+id_unico = uuid.uuid4()
+print(f"Seu Token ID gerado: {id_unico}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 14: Verificando Extensão de Arquivo</h3>
+            <p>Use o módulo <code>os.path</code> para separar o nome da extensão do arquivo em uma tupla estruturada.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r14')">Ver Solução</button>
+            <div class="resposta" id="r14">import os
+arquivo = "documento.pdf"
+nome, extensao = os.path.splitext(arquivo)
+print(f"Nome: {nome} | Extensão: {extensao}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 15: Constantes Matemáticas</h3>
+            <p>Printe os valores das constantes de $Pi$ ($\pi$) e Euler ($e$) contidos no módulo <code>math</code> com 4 casas decimais.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r15')">Ver Solução</button>
+            <div class="resposta" id="r15">import math
+print(f"Pi: {math.pi:.4f} | Euler: {math.e:.4f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 16: Forçando Parada do Script</h3>
+            <p>Utilize o método do módulo <code>sys</code> para abortar a execução do programa em uma linha específica disparando uma mensagem de encerramento.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r16')">Ver Solução</button>
+            <div class="resposta" id="r16">import sys
+print("Processando dados...")
+sys.exit("Execução interrompida via sistema.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 17: Expressões Regulares Básicas</h3>
+            <p>Use o módulo <code>re</code> para verificar se um padrão de string contém apenas números inteiros.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r17')">Ver Solução</button>
+            <div class="resposta" id="r17">import re
+texto = "12345"
+if re.match("^[0-9]+$", texto):
+    print("Contém apenas dígitos numéricos.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 18: Convertendo JSON para Dicionário</h3>
+            <p>Importe a biblioteca interna <code>json</code> e converta uma string em formato JSON válido estruturando para dicionário Python nativo.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r18')">Ver Solução</button>
+            <div class="resposta" id="r18">import json
+dados_json = '{"nome": "Maria", "idade": 30}'
+dicionario = json.loads(dados_json)
+print(dicionario['nome'])</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 19: Logaritmo Nativo</h3>
+            <p>Calcule o logaritmo de 100 na base 10 utilizando o módulo <code>math</code>.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r19')">Ver Solução</button>
+            <div class="resposta" id="r19">import math
+print("Resultado:", math.log10(100))</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 20: Sorteando Amostra Sem Repetição</h3>
+            <p>Utilize o método <code>random.sample()</code> para extrair 3 números aleatórios sem que haja repetição de elementos de dentro de uma lista fixa.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r20')">Ver Solução</button>
+            <div class="resposta" id="r20">import random
+urn = [10, 20, 30, 40, 50, 60, 70]
+print("Amostra extraída:", random.sample(urn, 3))</div>
+        </div>
+
+    </div>
+</body>
+</html>

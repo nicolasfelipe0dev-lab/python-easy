@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Exercícios Intermediário - Python Easy</title>
+    <style> 
+        body { background-color: #1e293b; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        .rodape { display: flex; justify-content: space-between; align-items: center; padding: 10px 2%; background-color: #3b71a4d3; width: 100%; box-sizing: border-box; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .logo { height: 60px; width: auto; display: block; }
+        .btns-rodape { display: flex; gap: 12px; }
+        .btn { background: transparent; border: 2px solid transparent; padding: 8px 16px; cursor: pointer; color: #FFE873; font-weight: 600; border-radius: 6px; transition: all 0.3s ease; }
+        .btn:hover { color: #4B8BBE; }
+        .conteudo-principal { max-width: 800px; width: 90%; margin: 40px 0; }
+        .titulo-nivel { color: #FFE873; font-size: 2.2rem; margin-bottom: 5px; }
+        .sub { color: #cbd5e1; margin-bottom: 30px; }
+        .card-exercicio { background-color: #2d3748; border: 2px solid #4B8BBE; border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left; }
+        .card-exercicio h3 { margin-top: 0; color: #FFE873; }
+        .btn-resposta { background-color: #306998; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
+        .btn-resposta:hover { background-color: #4B8BBE; }
+        .resposta { display: none; background-color: #1e293b; padding: 12px; border-radius: 6px; margin-top: 15px; font-family: 'Courier New', Courier, monospace; color: #ffe680; border: 1px solid #334155; white-space: pre-wrap; }
+        .btn-voltar {display: inline-block;padding: 10px 20px;background-color: #334155;color: #f8fafc;text-decoration: none;border-radius: 6px;font-weight: 600;margin-bottom: 20px;border: 1px solid #4B8BBE;transition: all 0.3s ease;}
+        .btn-voltar:hover {background-color: #4B8BBE;color: #ffffff;cursor: pointer;}
+    </style>
+</head>
+<body>
+    <section class="rodape">
+        <a href="index.html"><img alt="logo" class="logo" src="logo.png"/></a>
+        <div class="btns-rodape">
+            <a class="btn" href="exercicios.html">Exercícios</a>
+            <a class="btn" href="bibliotecas.html">Módulos & Libs</a>
+            <a class="btn" href="leitura.html">Leitura de Código</a>
+            <a class="btn" href="logica.html">Indentação & Lógica</a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1 class="titulo-nivel">Nível 02 - Intermediário (20 Exercícios)</h1>
+        <p class="sub">Controle de fluxo de execução e repetições lógicas.</p>
+        <a href="exercicios.html" class="btn-voltar">← Voltar para o Menu de Exercícios</a>
+
+        <script>
+            function toggleResposta(id) {
+                const resp = document.getElementById(id);
+                resp.style.display = resp.style.display === 'block' ? 'none' : 'block';
+            }
+        </script>
+
+        <div class="card-exercicio">
+            <h3>Ex 1: Radar Eletrônico</h3>
+            <p>Leia a velocidade de um carro. Se ultrapassar 80 km/h, mostre uma mensagem dizendo que ele foi multado. A multa custa R$ 7,00 por cada km acima do limite.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r1')">Ver Solução</button>
+            <div class="resposta" id="r1">velocidade = float(input("Qual a velocidade atual do carro? "))
+if velocidade > 80:
+    multa = (velocidade - 80) * 7
+    print(f"MULTADO! Você excedeu o limite de 80km/h. Valor da multa: R$ {multa:.2f}")
+else:
+    print("Tenha uma boa viagem! Dirija com segurança.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 2: Par ou Ímpar</h3>
+            <p>Crie um programa que leia um número inteiro qualquer e mostre se ele é PAR ou ÍMPAR.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r2')">Ver Solução</button>
+            <div class="resposta" id="r2">num = int(input("Digite um número: "))
+if num % 2 == 0:
+    print("O número é PAR.")
+else:
+    print("O número é ÍMPAR.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 3: Preço da Passagem</h3>
+            <p>Calcule o preço de uma passagem de ônibus: R$ 0,50 por km para viagens de até 200 km, e R$ 0,45 para viagens mais longas.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r3')">Ver Solução</button>
+            <div class="resposta" id="r3">distancia = float(input("Qual a distância da viagem em km? "))
+preco = distancia * 0.50 if distancia <= 200 else distancia * 0.45
+print(f"O preço da sua passagem será de R$ {preco:.2f}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 4: Ano Bissexto</h3>
+            <p>Leia um ano qualquer e verifique se ele é bissexto (divisível por 4, mas não por 100, exceto se for divisível por 400).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r4')">Ver Solução</button>
+            <div class="resposta" id="r4">ano = int(input("Que ano quer analisar? "))
+if ano % 4 == 0 and (ano % 100 != 0 or ano % 400 == 0):
+    print(f"O ano {ano} é BISSEXTO.")
+else:
+    print(f"O ano {ano} NÃO é BISSEXTO.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 5: Maior e Menor Valor</h3>
+            <p>Leia três números inteiros e mostre qual é o maior e qual é o menor.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r5')">Ver Solução</button>
+            <div class="resposta" id="r5">a = int(input("Primeiro valor: "))
+b = int(input("Segundo valor: "))
+c = int(input("Terceiro valor: "))
+# Testando o menor
+menor = a
+if b < a and b < c: menor = b
+if c < a and c < b: menor = c
+# Testando o maior
+maior = a
+if b > a and b > c: maior = b
+if c > a and c > b: maior = c
+print(f"O menor valor é {menor} e o maior é {maior}.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 6: Analisando Triângulos</h3>
+            <p>Receba o comprimento de três retas e diga se elas podem ou não formar um triângulo.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r6')">Ver Solução</button>
+            <div class="resposta" id="r6">r1 = float(input("Segmento 1: "))
+r2 = float(input("Segmento 2: "))
+r3 = float(input("Segmento 3: "))
+if r1 < r2 + r3 and r2 < r1 + r3 and r3 < r1 + r2:
+    print("Os segmentos PODEM formar um triângulo!")
+else:
+    print("Os segmentos NÃO PODEM formar um triângulo.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 7: Conversor de Bases Numéricas</h3>
+            <p>Leia um número inteiro e peça ao usuário escolher a base de conversão: 1 para Binário, 2 para Octal ou 3 para Hexadecimal.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r7')">Ver Solução</button>
+            <div class="resposta" id="r7">num = int(input("Digite um número inteiro: "))
+print("Escreva [ 1 ] para BINÁRIO\n[ 2 ] para OCTAL\n[ 3 ] para HEXADECIMAL")
+opcao = int(input("Sua opção: "))
+if opcao == 1:
+    print(f"Convertido para BINÁRIO: {bin(num)[2:]}")
+elif opcao == 2:
+    print(f"Convertido para OCTAL: {oct(num)[2:]}")
+elif opcao == 3:
+    print(f"Convertido para HEXADECIMAL: {hex(num)[2:]}")
+else:
+    print("Opção inválida.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 8: Comparando Números</h3>
+            <p>Leia dois números inteiros e compare-os, exibindo: "O primeiro valor é maior", "O segundo é maior" ou "Não existe valor maior, os dois são iguais".</p>
+            <button class="btn-resposta" onclick="toggleResposta('r8')">Ver Solução</button>
+            <div class="resposta" id="r8">n1 = int(input("Primeiro número: "))
+n2 = int(input("Segundo número: "))
+if n1 > n2:
+    print("O primeiro valor é maior.")
+elif n2 > n1:
+    print("O segundo valor é maior.")
+else:
+    print("Os dois valores são iguais.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 9: Alistamento Militar</h3>
+            <p>Leia o ano de nascimento de um jovem e informe, de acordo com sua idade, se ele ainda vai se alistar (com 18 anos), se é a hora exata de se alistar ou se já passou do tempo.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r9')">Ver Solução</button>
+            <div class="resposta" id="r9">from datetime import date
+nasc = int(input("Ano de nascimento: "))
+atual = date.today().year
+idade = atual - nasc
+if idades == 18:
+    print("Você deve se alistar imediatamente!")
+elif idade < 18:
+    saldo = 18 - idade
+    print(f"Faltam {saldo} anos para o seu alistamento.")
+else:
+    saldo = idade - 18
+    print(f"Você deveria ter se alistado há {saldo} anos.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 10: Clássico da Média</h3>
+            <p>Leia duas notas de um aluno. Média abaixo de 5.0: REPROVADO; Média entre 5.0 e 6.9: RECUPERAÇÃO; Média 7.0 ou superior: APROVADO.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r10')">Ver Solução</button>
+            <div class="resposta" id="r10">n1 = float(input("Nota 1: "))
+n2 = float(input("Nota 2: "))
+media = (n1 + n2) / 2
+if media < 5.0:
+    print("REPROVADO")
+elif 5.0 <= media < 7.0:
+    print("RECUPERAÇÃO")
+else:
+    print("APROVADO")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 11: Índice de Massa Corporal (IMC)</h3>
+            <p>Calcule o IMC (Peso / $Altura^2$) e classifique: Abaixo de 18.5 (Abaixo do peso), até 25 (Peso ideal), até 30 (Sobrepeso), acima de 30 (Obesidade).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r11')">Ver Solução</button>
+            <div class="resposta" id="r11">peso = float(input("Peso (kg): "))
+altura = float(input("Altura (m): "))
+imc = peso / (altura ** 2)
+print(f"O seu IMC é {imc:.1f}")
+if imc < 18.5: print("Abaixo do Peso")
+elif imc < 25: print("Peso Ideal")
+elif imc < 30: print("Sobrepeso")
+else: print("Obesidade")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 12: Contagem de Pares</h3>
+            <p>Mostre na tela todos os números pares que estão no intervalo entre 1 e 50 usando um laço `for`.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r12')">Ver Solução</button>
+            <div class="resposta" id="r12">for i in range(2, 51, 2):
+    print(i, end=' ')</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 13: Soma de Ímpares Múltiplos de Três</h3>
+            <p>Calcule a soma de todos os números ímpares que são múltiplos de três no intervalo de 1 até 500.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r13')">Ver Solução</button>
+            <div class="resposta" id="r13">soma = 0
+for c in range(1, 501, 2):
+    if c % 3 == 0:
+        soma += c
+print(f"A soma de todos os valores solicitados é {soma}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 14: Tabuada v2.0</h3>
+            <p>Refaça o exercício da tabuada, agora utilizando um laço `for` para exibir os resultados de 1 a 10.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r14')">Ver Solução</button>
+            <div class="resposta" id="r14">num = int(input("Digite um número para ver a tabuada: "))
+for i in range(1, 11):
+    print(f"{num} x {i} = {num*i}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 15: Soma de 6 Pares</h3>
+            <p>Leia 6 números inteiros digitados em sequência pelo usuário. Some apenas aqueles que forem pares.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r15')">Ver Solução</button>
+            <div class="resposta" id="r15">soma = 0
+for i in range(1, 7):
+    num = int(input(f"Digite o {i}° valor: "))
+    if num % 2 == 0:
+        soma += num
+print(f"A soma dos números pares digitados é {soma}")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 16: Números Primos</h3>
+            <p>Leia um número inteiro e diga se ele é ou não um número primo.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r16')">Ver Solução</button>
+            <div class="resposta" id="r16">num = int(input("Digite um número: "))
+tot = 0
+for c in range(1, num + 1):
+    if num % c == 0:
+        tot += 1
+if tot == 2:
+    print("Ele é PRIMO")
+else:
+    print("NÃO É PRIMO")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 17: Validação de Dados</h3>
+            <p>Faça um programa que leia o sexo de uma pessoa, mas só aceite os valores 'M' ou 'F'. Caso esteja errado, peça a digitação novamente usando `while` até receber um dado válido.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r17')">Ver Solução</button>
+            <div class="resposta" id="r17">sexo = input("Informe seu sexo [M/F]: ").strip().upper()
+while sexo not in 'MF':
+    sexo = input("Dados inválidos. Por favor, informe seu sexo [M/F]: ").strip().upper()
+print(f"Sexo {sexo} registrado com sucesso.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 18: Jogo da Adivinhação</h3>
+            <p>O computador escolhe um número de 0 a 100 de forma randômica. O jogador deve adivinhar. O loop `while` só encerra quando ele acertar, mostrando o total de palpites necessários.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r18')">Ver Solução</button>
+            <div class="resposta" id="r18">import random
+computador = random.randint(0, 100)
+acertou = False
+palpites = 0
+while not acertou:
+    jogador = int(input("Seu palpite: "))
+    palpites += 1
+    if jogador == computador:
+        acertou = True
+    else:
+        if jogador < computador:
+            print("Mais... Tente de novo.")
+        else:
+            print("Menos... Tente de novo.")
+print(f"Acertou com {palpites} tentativas. Parabéns!")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 19: Criando um Menu de Opções</h3>
+            <p>Leia dois valores e mostre um menu: [1] somar, [2] multiplicar, [3] novos números, [4] sair do programa. Execute a ação escolhida.</p>
+            <button class="btn-resposta" onclick="toggleResposta('r19')">Ver Solução</button>
+            <div class="resposta" id="r19">n1 = int(input("Valor 1: "))
+n2 = int(input("Valor 2: "))
+opcao = 0
+while opcao != 4:
+    print("[1] Somar\n[2] Multiplicar\n[3] Novos números\n[4] Sair")
+    opcao = int(input("Opção: "))
+    if opcao == 1: print(f"Soma: {n1 + n2}")
+    elif opcao == 2: print(f"Multiplicação: {n1 * n2}")
+    elif opcao == 3:
+        n1 = int(input("Novo Valor 1: "))
+        n2 = int(input("Novo Valor 2: "))
+print("Programa finalizado.")</div>
+        </div>
+
+        <div class="card-exercicio">
+            <h3>Ex 20: Interrupção com Break</h3>
+            <p>Crie um programa que leia vários números inteiros pelo teclado. O programa só vai parar quando o usuário digitar o valor 999. No final, mostre a soma de todos eles (desconsiderando o flag de parada).</p>
+            <button class="btn-resposta" onclick="toggleResposta('r20')">Ver Solução</button>
+            <div class="resposta" id="r20">soma = 0
+while True:
+    num = int(input("Digite um valor (999 para parar): "))
+    if num == 999:
+        break
+    soma += num
+print(f"A soma dos valores foi {soma}.")</div>
+        </div>
+
+    </div>
+</body>
+</html>

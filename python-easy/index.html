@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Py Easy - Python Descomplicado</title>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <style> 
+        body {
+            background-color: #1e293b; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 2%;
+            background-color: #3b71a4d3; 
+            width: 100%;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            height: 60px; 
+            width: auto;
+            padding: 0;
+            display: block;
+        }
+
+        .btns-rodape {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: #FFE873; 
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            color: #4B8BBE;
+            
+        }
+
+        .conteudo-principal {
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            margin: 50px 0 30px 0;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .conteudo-principal h1 {
+            font-size: 2.8rem;
+            color: #FFE873; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        .conteudo-principal p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .container-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 90%;
+            margin-bottom: 40px;
+        }
+
+        .card-cont {
+            background-color: #2d3748;
+            border: 2px solid #4B8BBE; 
+            border-radius: 15px;
+            padding: 25px 20px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+            text-align: center;
+        }
+
+        .card-cont:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 212, 59, 0.2);
+            border-color: #FFD43B; 
+        }
+
+        .card-cont h2 {
+            font-size: 1.4rem;
+            margin-top: 0;
+            color: #FFE873; 
+        }
+
+        .card-cont p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .bloco-avaliacao {
+            background-color: #2d3748;
+            border: 2px solid #4B8BBE;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            box-sizing: border-box;
+        }
+
+        .bloco-avaliacao h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.4rem;
+            color: #FFE873;
+        }
+
+        .avaliador-estrelas {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .avaliador-estrelas input {
+            display: none;
+        }
+
+        .avaliador-estrelas label {
+            font-size: 2.5rem;
+            color: #4a5568;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .avaliador-estrelas input:checked ~ label, 
+        .avaliador-estrelas label:hover, 
+        .avaliador-estrelas label:hover ~ label {
+            color: #FFD43B; 
+        }
+
+        .bloco-avaliacao input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e293b;
+            border: 1px solid #4B8BBE;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .bloco-avaliacao input[type="text"]:focus {
+            border-color: #FFD43B;
+        }
+
+        .btn-enviar-feedback {
+            padding: 12px 24px;
+            background-color: #306998;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, opacity 0.2s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-enviar-feedback:hover {
+            background-color: #4B8BBE;
+        }
+
+        .btn-enviar-feedback:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .dev {
+            background-color: #2d3748;
+            border: 2px solid #4B8BBE;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            box-sizing: border-box;
+        }
+
+        .dev img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #FFD43B; 
+            margin-bottom: 15px;
+        }
+
+        .dev h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.6rem;
+            color: #FFE873;
+        }
+
+        .dev p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .dev button {
+            padding: 12px 24px;
+            background-color: #306998;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .dev button:hover {
+            background-color: #4B8BBE;
+        }
+
+        @media (max-width: 768px) {
+            .rodape {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 1%;
+            }
+
+            .logo {
+                height: 50px;
+            }
+
+            .btns-rodape {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+
+            .conteudo-principal {
+                margin: 30px 0 20px 0;
+            }
+
+            .conteudo-principal h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="rodape">
+        <img alt="logo" class="logo" src="logo.png"/>
+        <div class="btns-rodape">
+            <a href="exercicios.html"><button class="btn">Exercícios</button></a>
+            <a href="bibliotecas.html"><button class="btn">Módulos & Libs</button></a>
+            <a href="leitura.html"><button class="btn">Leitura de Código</button></a>
+            <a href="logica.html"><button class="btn">Indentação & Lógica</button></a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1>Bem-vindo ao Python Easy!</h1>
+        <p>Aprender a programar nunca foi tão simples. Uma plataforma criada especialmente para ajudar estudantes e entusiastas a dominarem a sintaxe limpa do Python e os conceitos de lógica de forma prática, dinâmica e totalmente acessível.</p>
+    </div>
+
+    <div class="container-cards">
+        <a href="exercicios.html">
+            <div class="card-cont">
+                <h2>Exercícios</h2>
+                <p>Pratique scripts em Python focados em algoritmos, desde o "Hello World" até estruturas complexas.</p>
+            </div>
+        </a>
+        <a href="bibliotecas.html">
+            <div class="card-cont">
+                <h2>Módulos & Libs</h2>
+                <p>Explore o poder das ferramentas nativas do Python como math, random, datetime e muito mais.</p>
+            </div>
+        </a>
+        <a href="leitura.html">
+            <div class="card-cont">
+                <h2>Leitura de Código</h2>
+                <p>Descubra exatamente como o interpretador do Python executa e processa cada linha do seu script.</p>
+            </div>
+        </a>
+        <a href="logica.html">
+            <div class="card-cont">
+                <h2>Estruturas e Comandos</h2>
+                <p>Entenda o papel da indentação e domine os blocos if, for, while e funções (def).</p>
+            </div>
+        </a>
+    </div>
+
+    <form class="bloco-avaliacao" id="form-projeto3">
+        <h3>Deixe sua avaliação:</h3>
+        <input name="email_alvo" type="hidden" value="nicolasfelipe0dev@gmail.com"/>
+        <input name="projeto_nome" type="hidden" value="python easy"/>
+        
+        <div class="avaliador-estrelas">
+            <input id="s3-star5" name="estrelas_p3" required="" type="radio" value="5"/><label for="s3-star5">★</label>
+            <input id="s3-star4" name="estrelas_p3" type="radio" value="4"/><label for="s3-star4">★</label>
+            <input id="s3-star3" name="estrelas_p3" type="radio" value="3"/><label for="s3-star3">★</label>
+            <input id="s3-star2" name="estrelas_p3" type="radio" value="2"/><label for="s3-star2">★</label>
+            <input id="s3-star1" name="estrelas_p3" type="radio" value="1"/><label for="s3-star1">★</label>
+        </div>
+        
+        <input id="feedback3" name="feedback3" placeholder="Deixe seu feedback sobre o Py Easy aqui..." required="" type="text"/>
+        <button class="btn-enviar-feedback" type="submit">Enviar Avaliação</button>
+    </form>
+
+    <div class="dev">
+        <img alt="foto-dev" class="dev-foto" src="nicolas.jpg"/>
+        <h3>Nicolas Felipe</h3>
+        <p>Nicolas Felipe, acadêmico do curso Técnico em Informática, desenvolveu a plataforma Python Easy. O projeto tem como objetivo principal auxiliar os estudantes de programação a absorverem a linguagem Python de maneira visual, leve e focada na lógica de programação.</p>
+        <a href="https://nicolasfelipe.netlify.app/" target="_blank">
+            <button>Ir para o site do desenvolvedor</button>
+        </a>
+    </div>
+
+    <script>
+        function ativarEnvioDeFeedback(idForm, nameEstrelas, idTexto) {
+            const form = document.getElementById(idForm);
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+
+                const botao = form.querySelector('.btn-enviar-feedback');
+                botao.innerText = 'Enviando...';
+                botao.disabled = true;
+
+                const emailDestino = form.querySelector('input[name="email_alvo"]').value;
+                const nomeDoProjeto = form.querySelector('input[name="projeto_nome"]').value;
+                const notaEstrelas = form.querySelector(`input[name="${nameEstrelas}"]:checked`).value;
+                const textoFeedback = document.getElementById(idTexto).value;
+
+                const dadosFormulario = {
+                    _subject: `Nova Avaliação: ${nomeDoProjeto}`,
+                    Projeto: nomeDoProjeto,
+                    Estrelas: `${notaEstrelas} ★`,
+                    Feedback: textoFeedback
+                };
+
+                fetch(`https://formsubmit.co/ajax/${emailDestino}`, {
+                    method: "POST",
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(dadosFormulario)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert('Muito obrigado! Sua avaliação sobre o Py Easy foi enviada com sucesso.');
+                    form.reset(); 
+                })
+                .catch(error => {
+                    console.error('Erro no envio:', error);
+                    alert('Ops! Ocorreu um problema ao enviar. Tente novamente mais tarde.');
+                })
+                .finally(() => {
+                    botao.innerText = 'Enviar Avaliação';
+                    botao.disabled = false;
+                });
+            });
+        }
+
+        ativarEnvioDeFeedback('form-projeto3', 'estrelas_p3', 'feedback3');
+    </script>
+</body>
+</html>

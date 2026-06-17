@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <title>Módulos & Libs - Python Easy</title>
+    <style> 
+        body {
+            background-color: #1e293b; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 2%;
+            background-color: #3b71a4d3; 
+            width: 100%;
+            box-sizing: border-box;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            height: 60px; 
+            width: auto;
+            padding: 0;
+            display: block;
+        }
+
+        .btns-rodape {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            cursor: pointer;
+            color: #FFE873; 
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            color: #4B8BBE;
+        }
+
+        .conteudo-principal {
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            margin: 50px 0 30px 0;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .conteudo-principal h1 {
+            font-size: 2.8rem;
+            color: #FFE873; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        .conteudo-principal p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .container-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            width: 90%;
+            margin-bottom: 60px;
+        }
+
+        .card-cont {
+            background-color: #2d3748;
+            border: 2px solid #4B8BBE; 
+            border-radius: 15px;
+            padding: 25px 20px;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+            text-align: left;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-cont:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 212, 59, 0.2);
+            border-color: #FFD43B; 
+        }
+
+        .card-cont h2 {
+            font-size: 1.4rem;
+            margin-top: 0;
+            color: #FFE873; 
+            border-bottom: 1px solid #4B8BBE;
+            padding-bottom: 8px;
+        }
+
+        .card-cont p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .codigo-exemplo {
+            background-color: #1e293b;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: #ffe680;
+            overflow-x: auto;
+            white-space: nowrap;
+            border: 1px solid #334155;
+        }
+
+        @media (max-width: 768px) {
+            .rodape {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 1%;
+            }
+
+            .logo {
+                height: 50px;
+            }
+
+            .btns-rodape {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+
+            .conteudo-principal h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="rodape">
+        <a href="index.html"><img alt="logo" class="logo" src="logo.png"/></a>
+        <div class="btns-rodape">
+            <a href="exercicios.html"><button class="btn">Exercícios</button></a>
+            <a href="bibliotecas.html"><button class="btn">Módulos & Libs</button></a>
+            <a href="leitura.html"><button class="btn">Leitura de Código</button></a>
+            <a href="logica.html"><button class="btn">Indentação & Lógica</button></a>
+        </div>
+    </section>
+
+    <div class="conteudo-principal">
+        <h1>Módulos e Bibliotecas do Python (Built-in)</h1>
+        <p>Descubra o poder das ferramentas nativas que já vêm embutidas no ecossistema padrão do Python. Basta utilizar o comando <code>import</code> e começar a otimizar seu código sem precisar instalar nada externamente.</p>
+    </div>
+
+    <div class="container-cards">
+        
+        <a href="python-math.html">
+            <div class="card-cont">
+                <div>
+                    <h2>Módulo math</h2>
+                    <p>Fornece acesso a funções matemáticas essenciais definidas pelo padrão C, como trigonometria, logaritmos, arredondamentos e constantes como Pi e E.</p>
+                </div>
+                <div class="codigo-exemplo">import math</div>
+            </div>
+        </a>
+
+        <a href="python-random.html">
+            <div class="card-cont">
+                <div>
+                    <h2>Módulo random</h2>
+                    <p>Implementa geradores de números pseudoaleatórios para várias distribuições. Ideal para sortear elementos, embaralhar sequências ou gerar dados de teste.</p>
+                </div>
+                <div class="codigo-exemplo">import random</div>
+            </div>
+        </a>
+
+        <a href="python-datetime.html">
+            <div class="card-cont">
+                <div>
+                    <h2>Módulo datetime</h2>
+                    <p>Fornece classes para manipulação de datas e horários de forma simples e eficiente. Permite realizar cálculos de intervalos e formatação de fusos.</p>
+                </div>
+                <div class="codigo-exemplo">import datetime</div>
+            </div>
+        </a>
+
+        <a href="python-os.html">
+            <div class="card-cont">
+                <div>
+                    <h2>Módulo os</h2>
+                    <p>Permite que seu script interaja diretamente com o sistema operacional, possibilitando criar pastas, listar arquivos, ler caminhos e gerenciar variáveis de ambiente.</p>
+                </div>
+                <div class="codigo-exemplo">import os</div>
+            </div>
+        </a>
+
+        <a href="python-sys.html">
+            <div class="card-cont">
+                <div>
+                    <h2>Módulo sys</h2>
+                    <p>Oferece variáveis e funções que interagem fortemente com o interpretador Python. Usado para capturar argumentos de linha de comando e manipular caminhos de busca.</p>
+                </div>
+                <div class="codigo-exemplo">import sys</div>
+            </div>
+        </a>
+
+        <a href="python-json.html">
+            <div class="card-cont">
+                <div>
+                    <h2>Módulo json</h2>
+                    <p>Facilita a conversão de dicionários e listas do Python em strings no formato JSON (e vice-versa). Essencial para consumo de APIs e persistência de dados leves.</p>
+                </div>
+                <div class="codigo-exemplo">import json</div>
+            </div>
+        </a>
+
+    </div>
+
+</body>
+</html>
